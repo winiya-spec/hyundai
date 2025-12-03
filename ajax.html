@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<html>
+
+<head>
+  <title>상품 리스트(JSON)</title>
+  <meta charset="UTF-8">
+  
+ <link rel="stylesheet" href="./css/reset.css">
+   <link rel="stylesheet" href="./css/top.css">
+  <link rel="stylesheet" href="./css/bottom.css">
+
+
+  <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.0.min.js"></script>
+  <script src="./js/modla.js"></script>
+
+
+  <style>
+    /* reset */
+    * {
+      margin: 0 ;
+      padding: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color:inherit;
+    }
+
+    body {
+     font-family: Charcoal, sans-serif;
+  background-color: #000000;
+  color: #dfdfdf;  /* 예: 전체 텍스트 기본색 */
+  font-size: 18px;
+    }
+
+
+
+
+
+
+
+
+    /* main */
+    main {width: 1400px;
+     margin: 0 auto;
+     background: #1d1d1d;
+    }
+
+
+
+    .category_tabs {
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-bottom: 30px;
+      z-index: 100;
+    
+    
+     
+      
+    }
+
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      color: #e6e6e6;
+      line-height: 1;
+        margin-top: 40px;
+    }
+
+    .tab-item span {
+      display: inline-block;
+      padding: 8px 12px;
+    }
+
+    .tab-item span:hover {
+      color: #74befa;
+    }
+
+    .tab-item a {
+      display: inline-block;
+    }
+
+    .link-icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      vertical-align: middle;
+      margin-left: -10px;
+    }
+
+    .link-icon:hover {
+      opacity: 1;
+    }
+
+
+
+    #iteminfo_box {
+      width: 1400px;
+      height: 540px;
+      background: #302f2f;
+      position: relative;
+      padding-top: 70px;
+      margin: 0 auto;
+      display: none;
+      
+    }
+
+    #iteminfo_box p {
+      color: #dfdfdf;
+      padding-left: 55px;
+    }
+
+    #iteminfo_box span {
+      color: #dfdfdf;
+      padding-left: 30px;
+    }
+
+    .new_con {
+      width: 100px;
+      margin-left: 55px;
+      margin-bottom: 10px;
+    }
+
+    .x_con {
+      width: 30px;
+      position: absolute;
+      right: 50px;
+      top: 50px;
+      z-index: 1000;
+    }
+
+    .info_1,
+    .info_2 {
+      display: flex;
+      padding-left: 30px;
+      margin-bottom: 20px;
+    }
+
+    .info_1 {
+      gap: 1em;
+    }
+
+    .info_2 {
+      padding-left: 30px;
+      gap: 1.1em;
+    }
+
+    .sub_1 {
+      padding-left: 7px;
+    }
+
+    .sub_2 {
+      margin-left: 30px;
+    }
+
+    .line {
+      display: block;
+      max-width: 600px;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.3);
+      margin-left: 55px;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+
+    .ioniq_txt {
+      font-weight: bold;
+      font-size: 30px;
+      margin-bottom: 10px;
+      margin-top: 10px;
+    }
+
+
+
+    .view_box {
+      border: 1px solid #fff;
+      width: 150px;
+      text-align: center;
+      height: 30px;
+      margin-bottom: 50px;
+      margin-left: 55px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .ioniq_img {
+      position: absolute;
+      top: 40px;
+      right: -140px;
+      z-index: 2;
+    }
+
+    .bluebox {
+      width: 1400px;
+      height: 190px;
+      background-color: #4dbeff;
+      position: absolute;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    .b_txt1 {
+      position: absolute;
+      bottom: 60px;
+      left: 70px;
+      z-index: 3;
+      width: 200px;
+      height: 35px;
+      background: #182f4f;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .b_txt2 {
+      position: absolute;
+      bottom: 60px;
+      left: 285px;
+      z-index: 3;
+      width: 200px;
+      height: 35px;
+      background: #182f4f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+
+
+    .subtitle {
+      color: #cacaca;
+      font-size: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    article {
+      width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap:60px;
+    }
+
+    article h2 {
+      display: none;
+    }
+
+    /* 상품 박스 */
+    .box {
+      width: 360px;
+      background-color: transparent;
+      margin: 30px 15px;
+      margin-bottom: 30px;
+      text-align: center;
+      position: relative;
+      
+    }
+
+
+
+
+
+
+    /* NEW badge */
+    .new-badge {
+      display: inline-block;
+      background: rgb(31, 94, 230);
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      position: absolute;
+      left: 10px;
+      top: 50px;
+    }
+
+
+    .box figure {
+      width: 100%;
+      margin: 0;
+    }
+
+    .box h3 {
+      color: #c0c0c0;
+      font-size: 20px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 400;
+      margin-top: 100px;
+    }
+
+    .box figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      transition: opacity 0.3s;
+    }
+
+    .box figure img:hover {
+      opacity: 0.5;
+    }
+
+    .box figcaption {
+      padding: 20px 10px;
+    }
+
+    .price {
+      color: #d4d4d4;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      font-size: 14px;
+      border: 1px solid #c9c9c9;
+      padding: 5px;
+      color: #fff;
+      display: inline-block;
+      width: 130px;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+
+
+
+    .hd_wrap {
+  position: relative;
+  width: 1400px !important;
+  height: 150px !important;
+}
+
+.hd_bg {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+
+.store-link{color: #fff !important;}
+.store-link img {
+  margin-left: 4px;
+  width: 22px;
+  height: auto;
+  color: #fff !important;
+}
+
+
+
+
+/* 전체 카테고리 패널 */
+/* ---------------------------- */
+/* 전체 카테고리 패널 스타일 */
+/* ---------------------------- */
+.category-panel {
+  position: fixed;
+  top: 0;
+  right: -150%;           /* 처음엔 화면 밖 */
+  width: 100%;
+  height: 100vh;
+  background-color: #141311;
+  color: #fff;
+  transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1); /* 슬라이드 애니메이션 */
+  z-index: 3000;
+  overflow-y: auto;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #2c2c2c;
+}
+
+
+.str { color: #226aee; font-weight: bold;}
+
+/* 패널 활성화 */
+.category-panel.active {
+  right: 0;
+}
+
+/* 헤더 */
+.panel-header {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 180px 0 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panel-header h2 {
+  position: absolute;
+  left: 50%;
+  transform: translatey(-1%);
+  margin: 0 0 70px;
+  font-size: 30px;
+  letter-spacing: 2px;
+  transition: color 0.3s ease, transform 0.3s ease;
+  margin-left: -50px;
+}
+
+.panel-header h2:hover {
+  color: #226aee;
+  transform: scale(1.1);
+}
+
+/* 닫기 버튼 */
+.close-btn {
+  position: absolute;
+  right: 0;
+  top: -70px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg);
+  color: #226aee;
+}
+
+/* 큰 메뉴 */
+.panel-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 1400px;
+  font-size: 20px;
+}
+
+.panel-menu > li {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 큰 메뉴 링크 */
+.panel-menu > li > a {
+  position: relative;
+  display: inline-block;
+  padding: 10px 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+
+.panel-menu > li > a:hover {
+  color: #226aee;
+  transform: scale(1.1);
+}
+
+/* 큰 메뉴 링크 아래 호버 라인 */
+.panel-menu > li > a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 5px; /* 여기서 -5px → 0px로 조정 */
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  width: 80%;
+  height: 1px;
+  background-color: #226aee;
+  transition: transform 0.3s ease;
+}
+
+.panel-menu > li > a:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* 하위 메뉴 항상 보이도록 수정 */
+.panel-submenu {
+  list-style: none;
+  padding: 10px 0 0 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  /* opacity, max-height 제거 */
+}
+
+/* 하위 메뉴 링크 */
+.panel-submenu li a {
+  display: block;
+  padding: 5px 15px;
+  color: #ccc;
+  font-size: 18px;
+  text-align: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.panel-submenu li a:hover {
+  
+  transform: translateX(5px);
+}
+
+/* 오버레이 */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 2999;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+
+/* 위로가기버튼 */
+#scrollButtons {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* 버튼 사이 간격 */
+  z-index: 9999;
+}
+
+/* 버튼 공통 스타일 */
+#scrollButtons a {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #000000, #0044ff); /* 블랙 → 블루 그라데이션 */
+  color: #fff;
+  text-align: center;
+  line-height: 50px;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+#scrollButtons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+/* 위로가기 버튼은 스크롤 시 나타나도록 */
+#scrollToTop {
+  display: none;
+}
+
+
+
+
+
+  </style>
+
+  <script>
+    $(function () {
+      $.ajax({
+        url: "./json/new1.json", // 불러올 JSON 파일 경로
+        dataType: "json",       // JSON 형식으로 응답을 처리함
+        success: function (data) { // 성공 시 처리
+          if (data.length > 0) { // data는 배열이고, 각 항목은 하나의 상품 정보
+            console.log(data)
+            for (var i in data) {
+              //review random count
+              var count = Math.floor(Math.random() * 100);
+              var isNew = data[i].isNew ? `<span class="new-badge">NEW</span>` : ""; // new 아이콘
+              $(".box")
+                .eq(i)
+                .append(
+                  `
+                      <a href="#">
+                        <figure>
+                          <h3>${data[i].title}</h3>
+                          <img src="img/new/${data[i].url}">
+                          <figcaption>
+                            <div>${isNew}</div>
+                            <span class="price">${data[i].price}</span>
+                            <span class="btn">자세히보기</span>
+                          </figcaption>
+                        </figure>
+                      </a>
+                    ` );
+            }
+          }
+        },
+        error: function (err) {
+          console.error('로컬 JSON 불러오기 실패', err);
+        }
+      });
+    });
+  </script>
+</head>
+
+<body>
+
+
+ <main>
+     
+  <div id="wrap">
+    <div class="hd_wrap">
+      <div class="bg_wrap">
+      <img src="./img/header/hd_bg.png" alt="헤드배경" class="hd_bg">
+    
+      <h1 class="hd_logo">
+        <a href="index.html">
+          <img src="./img/header/mainlogo-white.png" alt="logo" width="190">
+        </a>
+      </h1>
+    </div>
+
+    <nav>
+      <ul class="top_list">
+        <li><a href="ajax.html">모델</a>
+          <ul class="submenu">
+            <li><a href="#">수소 & 전기차</a></li>
+            <li><a href="#">세단 & 해치백</a></li>
+            <li><a href="#">N & 퍼포먼스</a></li>
+            <li><a href="#">SUV & MPV</a></li>
+            <li><a href="#">소형택시&택시</a></li>
+            <li><a href="#">트럭</a></li>
+            <li><a href="#">버스</a></li>
+            <li class="tab-item">
+              <a href="https://www.genesis.com/kr/ko/main.html" target="_blank" class="store-link">
+                <span>GENESIS</span></span>
+                <img src="./img/header/link_con.png" alt="GENESIS 이동" class="link-icon" width="20">
+              </a>
+            </li>
+            <li class="tab-item1">
+              <a href="https://casper.hyundai.com/" target="_blank" class="store-link">
+                <span>CASPER</span>
+                <img src="./img/header/link_con.png" alt="CASPER 이동" class="link-icon" width="20">
+              </a>
+            </li>
+          </ul>
+        </li>
+
+
+        <li><a href="#">전기차(EV)</a>
+          <ul class="submenu">
+            <li><a href="evcar.html"><span class="str">전기차, 새로운 시대</span></a></li>
+            <li><a href="#">견적보기</a></li>
+            <li><a href="#">구매상담신청</a></li>
+            <li><a href="#">구매보조금조회</a></li>
+            <li><a href="#">시승신청</a></li>
+            <li><a href="#">구매절차</a></li>
+            <li><a href="#">중고차가격보장제</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">서비스/맴버쉽</a>
+          <ul class="submenu">
+            <li><a href="#">블루맴버스안내</a></li>
+            <li><a href="#">서비스네트워크</a></li>
+            <li><a href="#">정비 서비스안내</a></li>
+            <li><a href="#">전기차프로그램</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">고객지원</a>
+          <ul class="submenu">
+            <li><a href="#">업데이트</a></li>
+            <li><a href="#">App</a></li>
+            <li><a href="#">고객센터</a></li>
+            <li><a href="#">공지사항</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">브랜드</a>
+          <ul class="submenu">
+            <li><a href="brand.html"><span class="str">브랜드스토리</span></a></li>
+            <li><a href="#">패밀리사이트</a></li>
+            <li><a href="#">캠페인</a></li>
+            <li><a href="#">사업망</a></li>
+          </ul>
+        </li>
+
+
+        <li class="top-item">
+          <a href="https://commerce.hyundai.com/kr/ko/commerce/fod" target="_blank" class="store-link">
+            <span>Bluelink Store</span>
+            <img src="./img/header/link_con.png" alt="스토어 이동" class="link-icon" width="20">
+          </a>
+        </li>
+    </nav>
+
+    </ul><!--top_list -->
+
+    <ul class="top_icon">
+      <li><a href="#" class="menu_icon"><img src="./img/header/login.png" alt="로그인" width="26"></a></li>
+      <li><a href="#" class="menu_icon"><img src="./img/header/search.png" alt="서치" width="29"></a></li>
+      <li><a href="#" class="menu_icon_ham "><img src="./img/header/menu.png" alt="메뉴" width="33"></a></li>
+    </ul><!-- top_icon -->
+</div>
+  </div><!-- hd_wrap -->
+  </header><!-- top -->
+
+
+
+
+
+
+<!-- 전체 카테고리 패널 -->
+<!-- 오버레이 -->
+<div class="overlay"></div>
+
+<div class="category-panel">
+  <div class="panel-header">
+     <h2>HYUNDAI</h2> 
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <ul class="panel-menu">
+    <!-- 1번 카테고리 -->
+    <li>
+      <a href="ajax.html">모델</a>
+      <ul class="panel-submenu">
+        <li><a href="#">수소 & 전기차</a></li>
+        <li><a href="#">세단 & 해치백</a></li>
+        <li><a href="#">N & 퍼포먼스</a></li>
+        <li><a href="#">SUV & MPV</a></li>
+        <li><a href="#">소형택시 & 택시</a></li>
+        <li><a href="#">트럭</a></li>
+        <li><a href="#">버스</a></li>
+        <li><a href="https://www.genesis.com/kr/ko/main.html" target="_blank">GENESIS</a></li>
+        <li><a href="https://casper.hyundai.com/" target="_blank">CASPER</a></li>
+      </ul>
+    </li>
+
+    <!-- 2번 카테고리 -->
+    <li>
+      <a href="#">전기차(EV)</a>
+      <ul class="panel-submenu">
+        <li><a href="evcar.html"><span class="str">전기차, 새로운 시대</span></a></li>
+        <li><a href="#">견적보기</a></li>
+        <li><a href="#">구매상담신청</a></li>
+        <li><a href="#">구매보조금조회</a></li>
+        <li><a href="#">시승신청</a></li>
+        <li><a href="#">구매절차</a></li>
+        <li><a href="#">중고차가격보장제</a></li>
+      </ul>
+    </li>
+
+    <!-- 3번 카테고리 -->
+    <li>
+      <a href="#">서비스/맴버쉽</a>
+      <ul class="panel-submenu">
+        <li><a href="#">블루맴버스안내</a></li>
+        <li><a href="#">서비스네트워크</a></li>
+        <li><a href="#">정비 서비스안내</a></li>
+        <li><a href="#">전기차프로그램</a></li>
+      </ul>
+    </li>
+
+    <!-- 4번 카테고리 -->
+    <li>
+      <a href="#">고객지원</a>
+      <ul class="panel-submenu">
+        <li><a href="#">업데이트</a></li>
+        <li><a href="#">App</a></li>
+        <li><a href="#">고객센터</a></li>
+        <li><a href="#">공지사항</a></li>
+      </ul>
+    </li>
+
+    <!-- 5번 카테고리 -->
+    <li>
+      <a href="#">브랜드</a>
+      <ul class="panel-submenu">
+        <li><a href="brand.html"><span class="str">브랜드스토리</span></a></li>
+        <li><a href="#">패밀리사이트</a></li>
+        <li><a href="#">캠페인</a></li>
+        <li><a href="#">사업망</a></li>
+      </ul>
+    </li>
+
+    <!-- 6번 카테고리 -->
+    <li>
+      <a href="https://commerce.hyundai.com/kr/ko/commerce/fod" target="_blank">
+        Bluelink Store
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+
+
+
+
+
+
+ 
+
+    <ul class="category_tabs">
+  <li class="tab-item selected"><a href="#list_1"><span id="model_1">세단 & 해치백</span></a></li>
+  <li class="tab-item"><a href="#list_2"><span id="model_2">SUV & MPV</span></a></li>
+  <li class="tab-item"><a href="#list_3"><span id="model_3">수소 & 전기차</span></a></li>
+  <li class="tab-item"><a href="#list_4"><span id="model_4">N & 퍼포먼스</span></a></li>
+  <li class="tab-item"><a href="#list_5"><span id="model_5">소형택시 & 택시</span></a></li>
+  <li class="tab-item"><a href="#list_6"><span id="model_6">트럭</span></a></li>
+  <li class="tab-item"><a href="#list_7"><span id="model_7">버스</span></a></li>
+  <li class="tab-item">
+    <span id="model_8">GENESIS</span>
+    <a href="https://www.genesis.com/kr/ko/main.html" target="_blank">
+      <img src="./img/new/link_con.png" alt="GENESIS 이동" class="link-icon">
+    </a>
+  </li>
+  <li class="tab-item">
+    <span id="model_9">CASPER</span>
+    <a href="https://casper.hyundai.com/" target="_blank">
+      <img src="./img/new/link_con.png" alt="CASPER 이동" class="link-icon">
+    </a>
+  </li>
+</ul>
+
+
+
+    <hr>
+
+
+    <div id="iteminfo_box">
+      <img src="./img/new/new.png" alt="신상품" class="new_con">
+      <img src="./img/new/x_con.png" alt="닫기" class="x_con">
+      <p>내가 선택한 단하나의 전기차</p>
+      <p class="ioniq_txt">아이오닉 5</p>
+      <div class="view_box">자세히 보기</div>
+      <div id="infobox">
+        <div class="info_1">
+          <div><span>세제 혜택가</span></div>
+          <div><span>세제 혜택가 (전)</span></div>
+          <div><span>연비</span></div>
+          <div><span class="sub_1">탑승인원</span></div>
+          <div><span>구동방식</span></div>
+          <div><span>배기량</span></div>
+        </div><!-- info_1 -->
+        <div class="line"></div>
+        <div class="info_2">
+          <div><span>4,740만원~</span></div>
+          <div><span>4,933만원~</span></div>
+          <div><span>~5.2km/kW </span></div>
+          <div><span class="sub-2">5인승</span></div>
+          <div><span>후륜구동</span></div>
+          <div><span>-</span></div>
+        </div>
+        <div class="line"></div>
+        <div><img src="./img/new/ioniq5_img.png" alt="아이오닉 이미지" class="ioniq_img"></div>
+        <div class="bluebox"></div>
+      </div><!-- infobox -->
+      <div class="b_txt1">구매상담</div>
+      <div class="b_txt2">트림보기</div>
+
+    </div>
+
+
+
+
+    <article id="list_1">
+      <h2>//</h2>
+
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </article>
+
+
+
+
+    <article id="list_2">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </article>
+
+
+
+    <article id="list_3">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </article>
+
+
+
+    <article id="list_4">
+      <div class="box"></div>
+      <div class="box"></div>
+    </article>
+
+
+    <article id="list_5">
+      <div class="box"></div>
+      <div class="box"></div>
+    </article>
+
+
+
+
+
+
+    <article id="list_6">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+
+    </article>
+
+
+
+    <article id="list_7">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </article>
+
+    </article>
+
+
+
+
+    <!-- 스크롤 버튼 -->
+<div id="scrollButtons">
+  <a href="#" id="scrollToTop" title="위로가기">↑</a>
+  <a href="#" id="scrollToBottom" title="아래가기">↓</a>
+</div>
+  </div>
+   
+    
+
+
+
+<footer>
+
+  <div class="foot_wrap">
+    <div id="bg_wrap">
+      <img src="./img/header/hd_bg.png" alt="헤드배경" class="hd_bg">
+
+      <div id="bottom_1">
+        <ul>
+          <li><a href="#"><img src="./img/footer/footer_icon/logo_wh.png" alt="logo" width="80"></a></li>
+          <li><a href="#">저작권안내</a></li>
+          <li><a href="#">개인정보 처리방침</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#">윤리경영 사이버 감사실</a></li>
+          <li><a href="#">사이트맵</a></li>
+        </ul>
+        <div class="app">
+          <p>모바일 App</p>
+          <img src="./img/footer/footer_icon/click_icon.png" alt="click" width="40">
+        </div><!--app  -->
+      </div>
+    </div><!--bottom_1-->
+
+
+
+
+
+    <div id="com_sec_2">
+      <div id="company">
+        <ul>
+          <li class="has-submenu1">
+            <a href="#">
+              <span class="menu-text">기업정보</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu2">
+              <li><a href="#" class="selected connect">기업이념</a></li>
+              <li><a href="#">연혁</a></li>
+              <li><a href="#">주요관계사</a></li>
+              <li><a href="#">CI</a></li>
+              <li><a href="#">수상내역</a></li>
+              <li><a href="#">인재채용</a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul>
+          <li class="has-submenu1">
+            <a href="#">
+              <span class="menu-text">IR 정보</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu2">
+              <li><a href="#" class="selected connect">IR 정보</a></li>
+              <li><a href="#">배당조회 </a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul>
+          <li class="has-submenu1">
+            <a href="#">
+              <span class="menu-text">지속가능 경영</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu2">
+              <li><a href="#" class="selected connect">지속가능 경영</a></li>
+              <li><a href="#">CSV 소개</a></li>
+              <li><a href="#">지속가능성보고서</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+
+      <div id="sns">
+        <div class="sns-icons">
+          <a href="https://www.youtube.com/" target="_blank"><img src="./img/footer/footer_icon/youtube.png" alt="유튜브가기"
+              width="45">
+          </a>
+          <a href="https://www.instagram.com/" target="_blank"><img src="./img/footer/footer_icon/insta.png" alt="인스타가기"
+              width="35"></a>
+          <a href="https://www.facebook.com/" target="_blank"><img src="./img/footer/footer_icon/facebook.png"
+              alt="페이스북가기" width="35"></a>
+          <a href="https://twitter.com/yourprofile" target="_blank"><img src="./img/footer/footer_icon/x.png" alt="x가기"
+              width="35"></a>
+          <a href="https://yourblog.com" target="_blank"><img src="./img/footer/footer_icon/blog.png" alt="블로그가기"
+              width="35"></a>
+        </div>
+      </div>
+      <div id="com_info">
+        <p>고객센터 080-600-6000</p>
+        <p>COPYRIGHT&copy;HYUNDAI MOTOR COMPANY.<br>ALL RIGHTS RESERVED. </p>
+      </div><!-- com_info -->
+
+      <div id="family">
+        <ul>
+          <li class="has-submenu">
+            <a href="#">
+              <span class="menu-text">Family Site</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu1">
+              <li><a href="#" class="selected connect">현대자동차그룹</a></li>
+              <li><a href="#">제니시스닷컴</a></li>
+              <li><a href="#">캐스퍼온라인 </a></li>
+              <li><a href="#">N 브랜드</a></li>
+              <li><a href="#">인재채용</a></li>
+              <li><a href="#">경제산업연구센터</a></li>
+              <li><a href="#">현대모터스튜디오</a></li>
+              <li><a href="#">동반성장사이트 </a></li>
+              <li><a href="#">현대 드라이빙 아카데미</a></li>
+              <li><a href="#">현대 컬렉션 온라인샵</a></li>
+              <li><a href="#">전북 현대모터스 축구단</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div><!--family  -->
+      <div id="line"></div>
+
+      <div id="certification">
+
+        <div class="mark_1">
+          <img src="./img/footer/footer_icon/mark-1.png" alt="mark" class="mark">
+          <p>웹 접근성 품질인증</p>
+        </div><!--mark_1  -->
+
+        <div class="mark_2">
+          <img src="./img/footer/footer_icon/mark-2.png" alt="mark" class="mark">
+          <p>우수디자인 지식경제부선정</p>
+        </div><!--mark_2  -->
+
+        <div class="mark_3">
+          <img src="./img/footer/footer_icon/mark-3.png" alt="mark" class="mark">
+          <p>가족친화 우수기관</p>
+        </div><!--mark_3  -->
+
+        <div class="mark_4">
+          <img src="./img/footer/footer_icon/mark-4.png" alt="mark" class="mark">
+          <p>2024년 한국서비스품질지수 (KS-SQI)<br>자동차 A/S 부문 10년 연속 1위 </p>
+        </div><!--mark_4  -->
+
+        <div class="mark_5">
+          <img src="./img/footer/footer_icon/mark-5.png" alt="mark" class="mark">
+          <p>2025년 국가고객만족도(NCSI)<br>
+            조사대상 전 부문 1위 수상<br>
+            (컴팩트승용, 중형, 준대형, 대형, 컴<br>팩트RV, 대형RV, 전기차)</p>
+        </div><!--mark_5  -->
+
+        <div class="mark_6">
+          <img src="./img/footer/footer_icon/mark-6.png" alt="mark" class="mark">
+          <p>2024년 한국산업의 고객만족도(KCSI)<br>
+            조사대상 전 부문 1위 수상<br>
+            (일반승용차, RV승용차, 경형승용차,<br>
+            전기차)</p>
+        </div><!--mark_6  -->
+
+        <div class="mark_7">
+          <img src="./img/footer/footer_icon/mark-7.png" alt="mark" class="mark">
+          <p>2024년 한국품질만족지수 (KS-QEI) 조사<br>
+            12개 부문 1위 (승용-준중형/중형/대형,<br>
+            SUV-소형/준중형/대형, 전기차, 자동차AS,<br>
+            럭셔리-D,E,F세단/대형SUV)</p>
+        </div><!--mark_7  -->
+      </div> <!--certification  -->
+    </div>
+</footer>
+
+ </main>
+
+
+
+
+
+
+ 
+
+
+
+
+
+  
+
+  <script>
+    window.onload = function () {
+      // title
+      const title = document.getElementById("title");
+      title.innerHTML = "Market Curly";
+
+      // sub title
+      const subtitle = document.createElement("p"); //태그 생성
+      const textnode = document.createTextNode(" 마켓컬리 우유제품");
+      subtitle.classList.add("subtitle"); // 클래스 추가
+
+      // subtitle에 텍스트 추가
+      subtitle.appendChild(textnode);
+
+      // article 하단에 추가
+      document.querySelector("main").insertBefore(subtitle, document.querySelector("article"));
+
+    };
+
+  </script>
+
+
+
+<!-- 햄버거 -->
+<script>
+const hamburger = document.querySelector('.menu_icon_ham');
+const panel = document.querySelector('.category-panel');
+const overlay = document.querySelector('.overlay');
+const closeBtn = document.querySelector('.close-btn');
+
+hamburger.addEventListener('click', () => {
+  panel.classList.add('active');
+  overlay.classList.add('active');
+});
+
+closeBtn.addEventListener('click', () => {
+  panel.classList.remove('active');
+  overlay.classList.remove('active');
+});
+
+overlay.addEventListener('click', () => {
+  panel.classList.remove('active');
+  overlay.classList.remove('active');
+});
+
+</script>
+
+
+<!-- 위아래가기버튼 -->
+<script>
+
+const scrollTopBtn = document.getElementById('scrollToTop');
+const scrollBottomBtn = document.getElementById('scrollToBottom');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {  // 300px 이상 스크롤 시 위로가기 버튼 표시
+    scrollTopBtn.style.display = 'block';
+  } else {
+    scrollTopBtn.style.display = 'none';
+  }
+});
+
+scrollTopBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+scrollBottomBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+
+
+</script>
+
+
+</body>
+
+</html>

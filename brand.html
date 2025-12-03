@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/top.css">
+  <link rel="stylesheet" href="./css/bottom.css">
+  <link rel="stylesheet" href="./css/layout3.css">
+  <script src="./js/jquery-3.1.1.min.js"></script>
+  <script src="./js/script3"></script>
+  <link rel="stylesheet" href="./css/slide.css" />
+ 
+
+
+<!-- AOS CSS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+</head>
+
+<body>
+  <div id="container">
+  <div id="wrap">
+
+<div class="hd_wrap">
+      <div class="bg_wrap">
+      <img src="./img/header/hd_bg.png" alt="헤드배경" class="hd_bg">
+    
+      <h1 class="hd_logo">
+        <a href="index.html">
+          <img src="./img/header/mainlogo-white.png" alt="logo" width="190">
+        </a>
+      </h1>
+    </div>
+
+<nav>
+      <ul class="top_list">
+        <li><a href="ajax.html">모델</a>
+          <ul class="submenu">
+            <li><a href="#">수소 & 전기차</a></li>
+            <li><a href="#">세단 & 해치백</a></li>
+            <li><a href="#">N & 퍼포먼스</a></li>
+            <li><a href="#">SUV & MPV</a></li>
+            <li><a href="#">소형택시&택시</a></li>
+            <li><a href="#">트럭</a></li>
+            <li><a href="#">버스</a></li>
+            <li class="tab-item">
+              <a href="https://www.genesis.com/kr/ko/main.html" target="_blank" class="store-link">
+                <span>GENESIS</span></span>
+                <img src="./img/header/link_con.png" alt="GENESIS 이동" class="link-icon" width="20">
+              </a>
+            </li>
+            <li class="tab-item1">
+              <a href="https://casper.hyundai.com/" target="_blank" class="store-link">
+                <span>CASPER</span>
+                <img src="./img/header/link_con.png" alt="CASPER 이동" class="link-icon" width="20">
+              </a>
+            </li>
+          </ul>
+        </li>
+
+
+        <li><a href="#">전기차(EV)</a>
+          <ul class="submenu">
+            <li><a href="evcar.html"><span class="str">전기차, 새로운 시대</span></a></li>
+            <li><a href="#">견적보기</a></li>
+            <li><a href="#">구매상담신청</a></li>
+            <li><a href="#">구매보조금조회</a></li>
+            <li><a href="#">시승신청</a></li>
+            <li><a href="#">구매절차</a></li>
+            <li><a href="#">중고차가격보장제</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">서비스/맴버쉽</a>
+          <ul class="submenu">
+            <li><a href="#">블루맴버스안내</a></li>
+            <li><a href="#">서비스네트워크</a></li>
+            <li><a href="#">정비 서비스안내</a></li>
+            <li><a href="#">전기차프로그램</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">고객지원</a>
+          <ul class="submenu">
+            <li><a href="#">업데이트</a></li>
+            <li><a href="#">App</a></li>
+            <li><a href="#">고객센터</a></li>
+            <li><a href="#">공지사항</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">브랜드</a>
+          <ul class="submenu">
+            <li><a href="brand.html"><span class="str">브랜드스토리</span></a></li>
+            <li><a href="#">패밀리사이트</a></li>
+            <li><a href="#">캠페인</a></li>
+            <li><a href="#">사업망</a></li>
+          </ul>
+        </li>
+
+
+        <li class="top-item">
+          <a href="https://commerce.hyundai.com/kr/ko/commerce/fod" target="_blank" class="store-link">
+            <span>Bluelink Store</span>
+            <img src="./img/header/link_con.png" alt="스토어 이동" class="link-icon" width="20">
+          </a>
+        </li>
+    </nav>
+
+    </ul><!--top_list -->
+
+    <ul class="top_icon">
+      <li><a href="#" class="menu_icon"><img src="./img/header/login.png" alt="로그인" width="26"></a></li>
+      <li><a href="#" class="menu_icon"><img src="./img/header/search.png" alt="서치" width="29"></a></li>
+      <li><a href="#" class="menu_icon_ham "><img src="./img/header/menu.png" alt="메뉴" width="33"></a></li>
+    </ul><!-- top_icon -->
+</div>
+  </div><!-- hd_wrap -->
+  </header><!-- top -->
+
+
+
+
+
+
+<!-- 전체 카테고리 패널 -->
+<!-- 오버레이 -->
+<div class="overlay"></div>
+
+<div class="category-panel">
+  <div class="panel-header">
+     <h2>HYUNDAI</h2> 
+    <button class="close-btn">&times;</button>
+  </div>
+
+  <ul class="panel-menu">
+    <!-- 1번 카테고리 -->
+    <li>
+      <a href="ajax.html">모델</a>
+      <ul class="panel-submenu">
+        <li><a href="#">수소 & 전기차</a></li>
+        <li><a href="#">세단 & 해치백</a></li>
+        <li><a href="#">N & 퍼포먼스</a></li>
+        <li><a href="#">SUV & MPV</a></li>
+        <li><a href="#">소형택시 & 택시</a></li>
+        <li><a href="#">트럭</a></li>
+        <li><a href="#">버스</a></li>
+        <li><a href="https://www.genesis.com/kr/ko/main.html" target="_blank">GENESIS</a></li>
+        <li><a href="https://casper.hyundai.com/" target="_blank">CASPER</a></li>
+      </ul>
+    </li>
+
+    <!-- 2번 카테고리 -->
+    <li>
+      <a href="#">전기차(EV)</a>
+      <ul class="panel-submenu">
+        <li><a href="evcar.html"><span class="str">전기차, 새로운 시대</span></a></li>
+        <li><a href="#">견적보기</a></li>
+        <li><a href="#">구매상담신청</a></li>
+        <li><a href="#">구매보조금조회</a></li>
+        <li><a href="#">시승신청</a></li>
+        <li><a href="#">구매절차</a></li>
+        <li><a href="#">중고차가격보장제</a></li>
+      </ul>
+    </li>
+
+    <!-- 3번 카테고리 -->
+    <li>
+      <a href="#">서비스/맴버쉽</a>
+      <ul class="panel-submenu">
+        <li><a href="#">블루맴버스안내</a></li>
+        <li><a href="#">서비스네트워크</a></li>
+        <li><a href="#">정비 서비스안내</a></li>
+        <li><a href="#">전기차프로그램</a></li>
+      </ul>
+    </li>
+
+    <!-- 4번 카테고리 -->
+    <li>
+      <a href="#">고객지원</a>
+      <ul class="panel-submenu">
+        <li><a href="#">업데이트</a></li>
+        <li><a href="#">App</a></li>
+        <li><a href="#">고객센터</a></li>
+        <li><a href="#">공지사항</a></li>
+      </ul>
+    </li>
+
+    <!-- 5번 카테고리 -->
+    <li>
+      <a href="#">브랜드</a>
+      <ul class="panel-submenu">
+        <li><a href="brand.html"><span class="str">브랜드스토리</span></a></li>
+        <li><a href="#">패밀리사이트</a></li>
+        <li><a href="#">캠페인</a></li>
+        <li><a href="#">사업망</a></li>
+      </ul>
+    </li>
+
+    <!-- 6번 카테고리 -->
+    <li>
+      <a href="https://commerce.hyundai.com/kr/ko/commerce/fod" target="_blank">
+        Bluelink Store
+      </a>
+    </li>
+  </ul>
+</div>
+
+  
+
+
+
+
+    <div id="br_main">
+      <div class="br_main_img">
+           <div id="main_s_wrap">
+  <iframe
+  class="ev_main_video"
+  src="https://www.youtube.com/embed/xeyDAovDVKg?autoplay=1&mute=1&loop=1&playlist=xeyDAovDVKg&controls=0&showinfo=0&modestbranding=1&rel=0"
+  frameborder="0"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+></iframe>
+</div>
+
+
+
+
+
+  <main>
+    
+  <swiper-container
+  class="mySwiper"
+  pagination-clickable="true"
+  navigation="true"
+  space-between="0"
+  centered-slides="true"
+  autoplay-delay="5000"
+  autoplay-disable-on-interaction="false"
+  pagination="true"
+  pagination-type="fraction"
+  speed="1000"   >
+
+
+
+<swiper-slide>
+      <img src="./img/배경이미지추가/nexo_highlight_usp.jpg" alt="">
+       <div class="slide-text">
+      <h2>사람을 위한 기술</h2>
+      <p>기술은 앞서가는 것이 아니라, 함께 걸어가는 것입니다.
+우리는 늘 사람 곁에서 시작합니다.</p>
+    </div>
+    </swiper-slide>
+
+    <swiper-slide>
+      <img src="./img/배경이미지추가/nexo_gallery_exterior_rear_side_02.jpg" alt="">
+       <div class="slide-text">
+      <h2>연결의 온도</h2>
+      <p>기술이 사람을 향할 때, 그 온도는 따뜻합니다.
+우리는 사람과 기술 사이, 가장 따뜻한 거리를 만듭니다.</p>
+    </div>
+    </swiper-slide>
+    <swiper-slide>
+      <img src="./img/추가2/santafe_gallery_exterior_rear_side_view_03.jpg" alt="">
+          <div class="slide-text">
+      <h2>진보, 그 너머</h2>
+      <p>더 빠르게가 아닌, 더 깊게.
+우리는 삶을 더 나아지게 하는 기술을 만듭니다.</p>
+    </div>
+    </swiper-slide>
+    <swiper-slide>
+      <img src="./img/추가2/open-for-more-kv-w.jpg" alt="">
+          <div class="slide-text">
+      <h2>모두를 위한 미래</h2>
+      <p>기술은 누구의 것이 아닌, 모두의 것입니다.
+포용과 배려의 움직임이 우리의 기준입니다.</p>
+    </div>
+    </swiper-slide>
+    <swiper-slide>
+      <img src="./img/추가2/santafe_gallery_exterior_rear_view_01.jpg" alt="">
+          <div class="slide-text">
+      <h2>기술에 마음을 더하다</h2>
+      <p> 보이지 않는 세심함, 느낄 수 있는 배려.
+우리는 기술에 사람의 마음을 담습니다.</p>
+    </div>
+    </swiper-slide>
+  </swiper-container> 
+
+
+
+
+
+
+
+
+      </div><!-- br_main_img -->
+     <!--  <div id="br_main_txt">
+        <p class="mains_t">Powering <br>
+          Tomorrow</p>
+        <p class="mains_t1">"미래를 움직이는 힘"</p>
+      </div> -->
+
+    </div><!-- br_main -->
+
+    <div id="br_intro">
+      <div id="br_bg">
+        <img src="./img/brandstory/main2/curvebg.png" alt="배경이미지">
+      </div>
+
+      <div class="circle circle1">
+        <img src="./img/brandstory/main2/human-img.jpg" alt="Human">
+        <p>Human</p>
+      </div>
+
+      <div class="circle circle2">
+        <img src="./img/brandstory/main2/innovation-img.jpg" alt="Innovation">
+        <p>Innovation</p>
+      </div>
+
+      <div class="circle circle3">
+        <img src="./img/brandstory/main2/vision-img.png" alt="Vision">
+        <p>Vision</p>
+      </div>
+     <div id="brintro_txt" data-aos="fade-up" data-aos-duration="00">
+  <p class="appser_txt" data-aos="fade-up" data-aos-duration="2500" data-aos-delay="200">
+    Shaping<br>
+    Tomorrow,<br>
+    Today
+  </p>
+  <p data-aos="fade-up" data-aos-duration="2500" data-aos-delay="400">
+    현대자동차는 오늘의 움직임 속에 내일의 가치를 담습니다.<br>
+    기술을 넘어 삶과 연결되고,<br>
+    지속가능한 미래를 향해 나아갑니다.
+  </p>
+</div>
+
+
+    </div>
+
+
+    <div id="main_wrap" data-aos="fade-up" data-aos-duration="2500">
+
+      <div id="bra_txt">
+        <p class="hy_uni_txt">Hyundai<br>Universe</p>
+        <p class="hy_uni_txt1">현대자동차가 꿈꾸는 내일, 그리고 오늘의 가치</p>
+        <p class="hy_uni_txt2">“Hyundai Universe는 현대자동차가 그리는 미래의 풍경입니다. 기술을 넘어<br>
+          철학을 담고, 이동을 넘어 문화를 연결합니다. 이곳에서 현대자동차의 가치 있는 오늘과 가능성<br>
+          의 내일을 만나보세요.”</p>
+      </div><!-- bra_txt -->
+      <img src="./img/brandstory/philosophy/philosophygmain.jpg" alt="이미지">
+
+
+      <div id="philo_1">
+        <div class="line_sec">
+          <div>
+            <p class="phil_txt1" data-aos="fade-up" data-aos-duration="2500">현대의 비전과 철학</p>
+          </div>
+          <div class="ph_line"></div>
+        </div>
+        <p class="phil_txt2">현대자동차는 ‘인간을 위한 진보(Progress for Humanity)’를 핵심 철학으로 삼고 있습니다.<br>
+          기술은 단지 수단일 뿐, 그 중심엔 언제나 사람과 삶이 있습니다.</p>
+
+       
+
+        <div id="ph_box1" data-aos="fade-up" data-aos-duration="2500">
+
+          <div id="ph_main">
+            <img src="./img/brandstory/philosophy/first/hvisionimg-1.jpg" alt="현대이미지">
+          </div>
+
+          <div id="phi_t">
+            <p>“사람이 희망이다 ”</p>
+            <p>불가능을 가능으로 만든 도전,<br>
+              그 시작엔 늘 사람이 있었습니다.<br>
+              창업주의 철학은 지금도<br>
+              현대자동차의 모든 움직임에 살아<br>
+              숨 쉬고 있습니다.</p>
+          </div><!--phi_t  -->
+        </div><!--ph_box1  -->
+
+        <div id="ph_story">
+          <div class="ph_sub">
+            <div class="ph_line2"></div>
+            <p class="p_sub">인간 중심의 기술</p>
+            <p>모든 기술은 사람을 위한 방향으로 나<br>
+              아갑니다. 일상을 더 편리하고 따뜻하<br>
+              게 만드는 기술을 고민합니다.</p>
+          </div><!--ph_sub"  -->
+
+          <div class="ph_sub">
+            <div class="ph_line2"></div>
+            <p class="p_sub">지속가능한 움직임</p>
+            <p>지속 가능한 에너지와 이동이 미래를<br>
+              바꿉니다. 현대는 환경을 생각하며 새<br>
+              로운 기준을 세워갑니다.
+          </div><!--ph_sub"  -->
+
+          <div class="ph_sub">
+            <div class="ph_line2"></div>
+            <p class="p_sub">연결이 만드는 가치</p>
+            <p>우리는 사람과 세상을 연결합니다.<br>
+              연결을 통해 더 넓고 깊은 가능성을<br>
+              함께 엽니다.
+          </div><!--ph_sub  -->
+
+        </div> <!-- ph_story -->
+
+
+        <div id="ph_box2" data-aos="fade-up" data-aos-duration="2500">
+          <div class="ph2">
+            <p class="ph_txt3">인류 중심의 가치</p>
+            <p class="ph_txt3-1">모든 기술은 결국 사람을 위한 것<br>
+              입니다. 현대자동차는 단순한 기능<br>
+              을 넘어 삶의 질을 향상시키는 따<br>
+              뜻한 기술을 추구합니다.
+           
+            <p class="ph_txt3-1">사람의 이동, 경험, 안전, 감정을 중<br>
+              심에 둔 자동차 — 이것이 현대의 <br>
+              철학입니다.
+            </p>
+          </div><!-- "ph2 -->
+
+          <div class="ph2_1">
+            <img src="./img/brandstory/philosophy/first/globalimg-3.png" alt="이미지">
+            
+          </div>
+        </div><!--ph_box2  -->
+
+        <div id="ph_box3" data-aos="fade-up" data-aos-duration="2500">
+          <p class="ph_txt3">기술의 윤리적 사용</p>
+          <p class="ph_txt3-1">인공지능과 자율주행은 빠르게 발전하고 있지만, 현대는 “어떻게” 사용하는지를 먼저 생각합니다.<br>
+            개인정보 보호, 기술 남용 방지, 안전한 운행 기술 개발은 우리의 기본 전제입니다.<br>
+            기술의 본질은 인간을 해치지 않게 하는 데 있습니다.
+          </p>
+
+          <img src="./img/brandstory/philosophy/first/Ethicalimg.jpg" alt="이미지">
+        </div><!--ph_box3  -->
+
+        <div id="ph_box4" data-aos="fade-up" data-aos-duration="2500">
+          <div class="ph4_1">
+            <img src="./img/brandstory/philosophy/first/Investmentimg.png" alt="이미지">
+          </div><!-- ph4_1 -->
+          <div class="ph4">
+            <p class="ph_txt3">장기적 미래 투자</p>
+            <p class="ph_txt3-1">우리는 도로를 넘어, 하늘과 도시 공간까지<br>
+              확장된 이동을 준비하고 있습니다.<br>
+              UAM(도심항공모빌리티), 로보틱스, 스마트<br>
+              시티 등 다양한 미래 기술에 투자하며<br>
+              인간의 활동 반경을 넓히는 모빌리티 생태계<br>
+              를 구축하고 있습니다.
+            </p>
+          </div><!-- ph4 -->
+
+        </div><!--ph_box4 -->
+
+
+        <div id="ph_box5" data-aos="fade-up" data-aos-duration="2500">
+          <p class="ph_txt3">글로벌 책임 의식</p>
+          <p class="ph_txt3-1">현대자동차는 세계 시민으로서의 책임을 다합니다.<br>
+            2045년 탄소중립 목표, ESG경영, 전기차·수소차 보급 확대 등<br>
+            지속가능한 지구를 위한 실질적 실천을 이어갑니다.
+          </p>
+          <div id="unit">
+            <div><img src="./img/brandstory/philosophy/first/brand-ces-2022-stg-pc.jpg" alt="이미지"></div>
+            <div><img src="./img/brandstory/philosophy/first/mobility-for-you-kv-w.jpg" alt="이미지"></div>
+          </div><!-- unit -->
+        </div><!--ph_box5  -->
+      </div><!--philo_1  -->
+
+
+
+      <div id="philo_2">
+
+        <div id="ph2_box1">
+
+<div class="line_sec1">
+    <div>
+  <p class="phil_txt1-1" data-aos="fade-up" data-aos-duration="2500">지속가능성과 혁신</p>
+  </div>
+  <div class="ph_line"></div>
+</div>
+<p class="phil_txt1-2">Sustainable Innovation</p>
+
+          <p class="ph_txt3-1">진보는 단지 기술을 앞세우는 것이 아닌, 지속 가능한 방식으로 이루어져야 합니다.<br>
+            현대자동차는 환경과 기술, 사회를 아우르는 '지속 가능한 혁신'을 통해 더 나은 세상을 만들어갑니다.</p>
+
+          <img src="./img/brandstory/philosophy/second/Sustainabilitymain.jpg" alt="이미지" class="future">
+        </div><!-- ph2_box1 -->
+
+        <div id="ph2_box2" data-aos="fade-up" data-aos-duration="2500">
+
+          <p class="ph_txt3">탄소중립을 향한 여정 (Net-Zero 2045)</p>
+          <p class="ph_txt3-1">2045년까지 현대차는 전 세계 사업장의 탄소 배출을 ‘0’으로 만들겠다는 목표를 세웠습니다.<br>
+            전기차·수소차 중심의 라인업 개편, 친환경 소재 도입, 재생에너지 사용 확대를 통해<br>
+            제조부터 운행까지의 모든 영역에서 탄소중립을 실현해갑니다.</p>
+          <div class="ph_img_col">
+            <div><img src="./img/brandstory/philosophy/second/santafe_gallery_exterior_rear_side_view_03.jpg" alt="이미지">
+            </div>
+            <div><img src="./img/brandstory/philosophy/second/net-zeroimg-2.png" alt="이미지"></div>
+          </div><!-- ph_img_col -->
+
+        </div><!-- ph2_box2 -->
+
+
+        <div id="ph2_box3" data-aos="fade-up" data-aos-duration="2500">
+
+          <div id="box3">
+            <div class="box3_txt">
+              <p class="ph_txt3-3">순환경제와 지속가능한 소재</p>
+              <p class="ph_txt3-1">폐플라스틱, 폐어망, 재활용 알루미늄 등 현대는 자원순환 기반
+                의 신소재를 적극적으로 활용합니다.
+                자동차 시트·도어·바닥재 등에 지속가능한 소재를 적용해
+                디자인과 환경 두 마리 토끼를 모두 잡고 있습니다.</p>
+            </div>
+
+            <div><img src="./img/brandstory/philosophy/second/Materialsimg-1.jpg" alt="이미지"></div>
+          </div><!-- box3 -->
+
+          <div id="box3_1">
+            <div><img src="./img/brandstory/philosophy/second/Materialsimg-2.jpg" alt="이미지"></div>
+            <div><img src="./img/brandstory/philosophy/second/Materialsimg-3.png" alt="이미지"></div>
+            <div><img src="./img/brandstory/philosophy/second/Materialsimg-4.jpg" alt="이미지"></div>
+          </div><!--  box3_1"-->
+        </div><!--box3  -->
+      </div><!-- philo_2 -->
+
+
+      <div id="ph2_box4" data-aos="fade-up" data-aos-duration="2500">
+        <p class="ph_txt3">기술혁신과 스타트업 생태계</p>
+        <p class="ph_txt3-1">혁신은 내부뿐 아니라 외부 생태계와 함께 이뤄져야 합니다.<br>
+          현대는 사내 스타트업 프로그램(H-Startup), 글로벌 오픈이노베이션 센터(Zero1ne)를 통해<br>
+          지속 가능성과 기술혁신을 이끄는 다양한 프로젝트를 육성합니다.</p>
+
+        <img src="./img/brandstory/philosophy/second/zero-one-ventures-kv-w.jpg" alt="이미지">
+      </div><!-- ph2_box4 -->
+    </div><!-- philo_2 -->
+
+
+
+    <div id="philo_3">
+
+      <div id="ph3_box1" data-aos="fade-up" data-aos-duration="2500">
+        <div class="line_sec1">
+         <div>
+        <p class="phil_txt1" data-aos="fade-up" data-aos-duration="2500">현대의 삶과 문화</p>
+        </div>
+        <div class="ph_line"></div>
+        </div>
+        <p class="phil_txt1-2">Beyond the Road</p>
+        <p class="ph_txt3-1">현대는 자동차 그 이상을 꿈꿉니다.<br>
+          우리는 이동을 매개로, 사람들의 일상과 문화를 풍요롭게 만드는 브랜드가 되고자 합니다.<br>
+          고객의 삶 속에 스며드는 현대만의 방식이 여기에 있습니다.</p>
+
+        <div id="unit_2">
+          <div class="phil_unit1">
+            <img src="./img/brandstory/philosophy/third/culturemainimg-1.jpg" alt="이미지">
+          </div><!-- phil_unit1 -->
+
+          <div class="phil_unit2">
+
+            <div><img src="./img/brandstory/philosophy/third/culturemainimg-2.jpg" alt="이미지"></div>
+            <div><img src="./img/brandstory/philosophy/third/culturemainimg-3.jpg" alt="이미지"></div>
+
+          </div><!-- phil_unit2 -->
+        </div><!-- unit_2 -->
+      </div><!-- ph3_box1 -->
+
+
+      <div id="ph3_box2" data-aos="fade-up" data-aos-duration="2500">
+        <div class="ph3_txt">
+          <p class="ph_txt3">모빌리티 라이프스타일의 변화</p>
+          <p class="ph_txt3-1">차량은 더 이상 이동 수단에 머물지 않습니다.<br>
+            커넥티드카, OTA 업데이트, 내비게이션 기반 구독 서비스 등<br>
+            현대는 자동차를 디지털 플랫폼으로 바꾸고 있으며,<br>
+            고객은 차 안에서 음악, 쇼핑, 콘텐츠를 즐기며 삶의 새로운<br>
+            방식을 경험합니다.</p>
+        </div><!--ph3_txt -->
+
+        <div id="unit_4">
+          <div><img src="./img/brandstory/philosophy/third/lifestyleimg-1.jpg" alt="이미지"></div>
+          <div><img src="./img/brandstory/philosophy/third/lifestyleimg-2.jpg" alt="이미지"></div>
+        </div><!-- "unit_4 -->
+      </div><!-- ph3_box2 -->
+
+      <div id="ph3_box3" data-aos="fade-up" data-aos-duration="2500">
+        <p class="ph_txt3">디자인과 감성, 현대다움</p>
+        <p class="ph_txt3-1">“Sensuous Sportiness(감성을 더한 스포티함)” —<br>
+          현대차의 디자인 철학은 감성과 기능의 균형을 추구합니다.<br>
+          자동차를 넘어 브랜드 경험, 공간, 사운드, 조명까지<br>
+          현대는 감각적인 디자인 언어로 고객의 감정을 이끌어냅니다
+        </p>
+        <img src="./img/brandstory/philosophy/third/designimg-1.jpg" alt="이미지">
+
+        <div id="unit_5">
+          <div><img src="./img/brandstory/philosophy/third/designimg-2.jpg" alt="이미지"></div>
+          <div><img src="./img/brandstory/philosophy/third/designimg-3.jpg" alt="이미지"></div>
+        </div><!-- "unit_5 -->
+      </div><!-- ph3_box3 -->
+
+
+      <div id="ph3_box4" data-aos="fade-up" data-aos-duration="2500">
+        <div id="unit_6">
+          <p class="ph_txt3">글로벌 문화 콘텐츠와 협업</p>
+          <p class="ph_txt3-1">BTS, FIFA, 베니스비엔날레까지 —<br>
+            현대는 예술, 음악, 스포츠 등 다양한 분야와의 글로벌 협업을 통해<br>
+            브랜드를 하나의 ‘문화 아이콘’으로 확장해왔습니다.<br>
+            단순한 광고를 넘어, 문화 속에 자연스럽게 녹아드는 현대만의 방식을 지향합니다.
+          </p>
+        </div><!-- unit_6 -->
+        <img src="./img/brandstory/philosophy/third/contentsimg.png" alt="이미지">
+
+      </div><!-- ph3_box4 -->
+
+
+      <div id="ph3_box5" data-aos="fade-up" data-aos-duration="2500">
+
+        <div id="unit_7">
+          <p class="ph_txt3-4">고객의 목소리를<br> 듣는 브랜드</p>
+          <p class="ph_txt3-1">현대는 항상 **고객 참여형 브랜드**를 꿈꿉
+            하거나, 함께 지속 가능한 프로젝트를 기획하는
+            등 쌍방향 소통을 통해 더 나은 브랜드 가치를
+            만들고 있습니다.
+          </p>
+        </div><!-- unit_7 -->
+        <div>
+          <img src="./img/brandstory/philosophy/third/brand-hyundai-boston-dynamics-stg-pc.jpg" alt="이미지">
+        </div>
+      </div><!-- ph3_box5 -->
+
+    </div><!-- philo_3 -->
+
+
+
+
+  <div id="h_media" data-aos="fade-down" data-aos-duration="1500">
+
+  <div class="h_media_bg">
+    <div><img src="./img/brandstory/news/gradient_bg.png" alt="이미지"></div>
+
+    <div id="medi_txt" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100">
+      <p class="medi_t1">미디어/뉴스 허브</p>
+      <p class="medi_t2">The Hyundai Movement</p>
+      <p class="medi_t3">
+        기술과 예술, 사람과 도시가 연결되는 곳. 현대는 브랜드의 철학을 다양한 이야기로 풀어냅니다.<br>
+        지금, 현대의 이야기에 함께하세요.
+      </p>
+    </div><!-- medi_txt -->
+  </div><!-- h_media_bg -->
+
+  <div id="medi_wrap" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100">
+
+    <div id="medi_bg">
+      <div><img src="./img/brandstory/news/gradient.png" alt="배경이미지"></div>
+    </div><!-- medi_bg -->
+
+    <div class="medi_tie">
+      <div class="m_txt_wrap" data-aos="fade-right" data-aos-duration="1800" data-aos-delay="100">
+        <span class="dott"></span>
+        <span class="dott"></span>
+        <span class="dott"></span>
+        <p>MOMENTS<br>WITH<br>HYUNDAI</p>
+      </div><!-- m_txt_wrap -->
+
+      <div id="medi_img_wrap" data-aos="fade-left" data-aos-duration="1800" data-aos-delay="1100">
+        <div class="img-small"><img src="./img/brandstory/news/mediaimg-1.jpg" alt="이미지"></div>
+        <div class="img-big"><img src="./img/brandstory/news/mediaimg-2.jpg" alt="이미지"></div>
+        <div class="img-small"><img src="./img/brandstory/news/mediaimg-3.jpg" alt="이미지"></div>
+      </div><!-- medi_img_wrap -->
+    </div><!-- medi_tie -->
+  </div><!-- medi_wrap -->
+
+  <div id="notice" data-aos="fade-up" data-aos-duration="2000" data-aos-delay="100">
+    <div id="notice_box">
+      <img src="./img/brandstory/news/mediaimg-4.jpg" alt="이미지">
+    </div><!-- notice_box -->
+
+    <div id="no_txt_col">
+      <div class="noti_txt" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="1100">
+        <div class="txt_col">
+          <span class="not_t1">Sing Your Wish</span>
+          <span><a href="#"><img src="./img/ev-car/ev-benefit/arrow1.png" alt="보기" width="30"></a></span>
+        </div><!-- txt_col -->
+        <p class="not_t2">희망을 담은 드론쇼와 음악으로 시민과 소통한 새해맞이 <br>캠페인</p>
+      </div><!-- noti_txt -->
+
+      <div class="noti_txt" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="1300">
+        <div class="txt_col">
+          <p class="not_t1">수소 모빌리티 확장</p>
+          <p><img src="./img/ev-car/ev-benefit/arrow1.png" alt="보기" width="30"></p>
+        </div><!-- txt_col -->
+        <p class="not_t2">북미에서 수소전기트럭 공개 및 충전 인프라 구축을 통한<br> 친환경 운송 강화</p>
+      </div><!-- noti_txt -->
+
+      <div class="noti_txt" data-aos="fade-right" data-aos-duration="1500" data-aos-delay="1500">
+        <div class="txt_col">
+          <p class="not_t1">글로벌 EV 리더십 전략</p>
+          <p><img src="./img/ev-car/ev-benefit/arrow1.png" alt="보기" width="30"></p>
+        </div><!-- txt_col -->
+        <p class="not_t2">2025년까지 전기차 67만 대 판매 목표로 전동화 시대 선도</p>
+      </div><!-- noti_txt -->
+    </div><!-- no_txt_col -->
+  </div><!-- notice -->
+
+</div><!-- h_media -->
+
+
+
+      
+      <div id="global" data-aos="fade-up" data-aos-duration="1500">
+  <div id="glo_txt" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">
+    <p class="glo_t">Global Presence</p>
+    <p class="glo_t1">현대 글로벌 네트워크</p>
+    <p class="glo_t2">
+      전 세계 곳곳에 자리한 현대의 발자취. 글로벌 거점과 네트워크를 통해<br>
+      현대는 미래의 이동을 만들어갑니다.
+    </p>
+  </div><!-- glo_txt -->
+
+
+
+        <div id="map_bg" data-aos="zoom-out" data-aos-duration="2000" data-aos-delay="600">
+          <div>
+            <img src="./img/brandstory/map/mapimg.png" alt="지도" id="h_map">
+          </div>
+
+          <div class="inner_map1">
+            <img src="./img/brandstory/map/circle.png" alt="이미지" id="circle_a">
+          </div><!-- inner_map1-->
+
+          <div class="inner_map2">
+            <img src="./img/brandstory/map/location.png" alt="이미지" id="loca">
+          </div><!-- inner_map2 -->
+        </div><!-- map_bg -->
+
+      </div><!--global  -->
+    </div><!--wrap  -->
+  </div>
+  </div>
+
+<!-- 스크롤 버튼 -->
+<div id="scrollButtons">
+  <a href="#" id="scrollToTop" title="위로가기">↑</a>
+  <a href="#" id="scrollToBottom" title="아래가기">↓</a>
+</div>
+
+
+  </div>
+
+
+<footer>
+
+  <div class="foot_wrap">
+    <div id="bg_wrap">
+      <img src="./img/header/hd_bg.png" alt="헤드배경" class="hd_bg">
+
+      <div id="bottom_1">
+        <ul>
+          <li><a href="#"><img src="./img/footer/footer_icon/logo_wh.png" alt="logo" width="80"></a></li>
+          <li><a href="#">저작권안내</a></li>
+          <li><a href="#">개인정보 처리방침</a></li>
+          <li><a href="#">이용약관</a></li>
+          <li><a href="#">윤리경영 사이버 감사실</a></li>
+          <li><a href="#">사이트맵</a></li>
+        </ul>
+        <div class="app">
+          <p>모바일 App</p>
+          <img src="./img/footer/footer_icon/click_icon.png" alt="click" width="40">
+        </div><!--app  -->
+      </div>
+    </div><!--bottom_1-->
+
+
+
+
+
+    <div id="com_sec_2">
+      <div id="company">
+        <ul>
+          <li class="has-submenu1">
+            <a href="#">
+              <span class="menu-text">기업정보</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu2">
+              <li><a href="#" class="selected connect">기업이념</a></li>
+              <li><a href="#">연혁</a></li>
+              <li><a href="#">주요관계사</a></li>
+              <li><a href="#">CI</a></li>
+              <li><a href="#">수상내역</a></li>
+              <li><a href="#">인재채용</a></li>
+            </ul>
+          </li>
+        </ul>
+        <ul>
+          <li class="has-submenu1">
+            <a href="#">
+              <span class="menu-text">IR 정보</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu2">
+              <li><a href="#" class="selected connect">IR 정보</a></li>
+              <li><a href="#">배당조회 </a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul>
+          <li class="has-submenu1">
+            <a href="#">
+              <span class="menu-text">지속가능 경영</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu2">
+              <li><a href="#" class="selected connect">지속가능 경영</a></li>
+              <li><a href="#">CSV 소개</a></li>
+              <li><a href="#">지속가능성보고서</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+
+      <div id="sns">
+        <div class="sns-icons">
+          <a href="https://www.youtube.com/" target="_blank"><img src="./img/footer/footer_icon/youtube.png" alt="유튜브가기"
+              width="45">
+          </a>
+          <a href="https://www.instagram.com/" target="_blank"><img src="./img/footer/footer_icon/insta.png" alt="인스타가기"
+              width="35"></a>
+          <a href="https://www.facebook.com/" target="_blank"><img src="./img/footer/footer_icon/facebook.png"
+              alt="페이스북가기" width="35"></a>
+          <a href="https://twitter.com/yourprofile" target="_blank"><img src="./img/footer/footer_icon/x.png" alt="x가기"
+              width="35"></a>
+          <a href="https://yourblog.com" target="_blank"><img src="./img/footer/footer_icon/blog.png" alt="블로그가기"
+              width="35"></a>
+        </div>
+      </div>
+      <div id="com_info">
+        <p>고객센터 080-600-6000</p>
+        <p>COPYRIGHT&copy;HYUNDAI MOTOR COMPANY.<br>ALL RIGHTS RESERVED. </p>
+      </div><!-- com_info -->
+
+      <div id="family">
+        <ul>
+          <li class="has-submenu">
+            <a href="#">
+              <span class="menu-text">Family Site</span>
+              <span class="b_arrow"><img src="./img/footer/footer_icon/bb_con.png" alt="arrow" width="20"></span>
+            </a>
+            <ul class="submenu1">
+              <li><a href="#" class="selected connect">현대자동차그룹</a></li>
+              <li><a href="#">제니시스닷컴</a></li>
+              <li><a href="#">캐스퍼온라인 </a></li>
+              <li><a href="#">N 브랜드</a></li>
+              <li><a href="#">인재채용</a></li>
+              <li><a href="#">경제산업연구센터</a></li>
+              <li><a href="#">현대모터스튜디오</a></li>
+              <li><a href="#">동반성장사이트 </a></li>
+              <li><a href="#">현대 드라이빙 아카데미</a></li>
+              <li><a href="#">현대 컬렉션 온라인샵</a></li>
+              <li><a href="#">전북 현대모터스 축구단</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div><!--family  -->
+      <div id="line"></div>
+
+      <div id="certification">
+
+        <div class="mark_1">
+          <img src="./img/footer/footer_icon/mark-1.png" alt="mark" class="mark">
+          <p>웹 접근성 품질인증</p>
+        </div><!--mark_1  -->
+
+        <div class="mark_2">
+          <img src="./img/footer/footer_icon/mark-2.png" alt="mark" class="mark">
+          <p>우수디자인 지식경제부선정</p>
+        </div><!--mark_2  -->
+
+        <div class="mark_3">
+          <img src="./img/footer/footer_icon/mark-3.png" alt="mark" class="mark">
+          <p>가족친화 우수기관</p>
+        </div><!--mark_3  -->
+
+        <div class="mark_4">
+          <img src="./img/footer/footer_icon/mark-4.png" alt="mark" class="mark">
+          <p>2024년 한국서비스품질지수 (KS-SQI)<br>자동차 A/S 부문 10년 연속 1위 </p>
+        </div><!--mark_4  -->
+
+        <div class="mark_5">
+          <img src="./img/footer/footer_icon/mark-5.png" alt="mark" class="mark">
+          <p>2025년 국가고객만족도(NCSI)<br>
+            조사대상 전 부문 1위 수상<br>
+            (컴팩트승용, 중형, 준대형, 대형, 컴<br>팩트RV, 대형RV, 전기차)</p>
+        </div><!--mark_5  -->
+
+        <div class="mark_6">
+          <img src="./img/footer/footer_icon/mark-6.png" alt="mark" class="mark">
+          <p>2024년 한국산업의 고객만족도(KCSI)<br>
+            조사대상 전 부문 1위 수상<br>
+            (일반승용차, RV승용차, 경형승용차,<br>
+            전기차)</p>
+        </div><!--mark_6  -->
+
+        <div class="mark_7">
+          <img src="./img/footer/footer_icon/mark-7.png" alt="mark" class="mark">
+          <p>2024년 한국품질만족지수 (KS-QEI) 조사<br>
+            12개 부문 1위 (승용-준중형/중형/대형,<br>
+            SUV-소형/준중형/대형, 전기차, 자동차AS,<br>
+            럭셔리-D,E,F세단/대형SUV)</p>
+        </div><!--mark_7  -->
+      </div> <!--certification  -->
+    </div>
+</footer>
+</div><!--wrap  -->
+
+
+  
+
+
+
+<!-- 지도 -->
+<script>
+  window.addEventListener('load', () => {
+    document.getElementById('map_bg').classList.add('active');
+  });
+</script>
+
+
+
+
+
+<!-- 커버등장 -->
+<script>
+  window.addEventListener('scroll', function () {
+    const brBg = document.getElementById('br_bg');
+    const rect = brBg.getBoundingClientRect();
+
+    if (rect.top < window.innerHeight * 0.85) {
+      brBg.classList.add('active');
+    }
+  });
+</script>
+
+<!-- 인트로 -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const circles = document.querySelectorAll('.circle1, .circle2, .circle3');
+  const brBg = document.querySelector('#br_bg');
+
+  let isAnimating = false;
+
+  function checkVisibility() {
+    const brBgRect = brBg.getBoundingClientRect();
+    const windowHeight = window.innerHeight;
+
+    if (brBgRect.top < windowHeight * 0.7 && brBgRect.bottom > windowHeight * 0.3) {
+      if (!isAnimating) {
+        isAnimating = true;
+
+        brBg.classList.remove('active');
+        void brBg.offsetWidth;  // 리플로우 강제
+        brBg.classList.add('active');
+      }
+    }
+  }
+
+  // animationend 이벤트로 애니메이션 종료 감지해서 플래그 초기화
+  brBg.addEventListener('animationend', () => {
+    isAnimating = false;
+  });
+
+  window.addEventListener('scroll', checkVisibility);
+  window.addEventListener('resize', checkVisibility);
+  checkVisibility();
+
+  // circles 애니메이션 처리
+  circles.forEach(circle => {
+    circle.addEventListener('animationend', () => {
+      circle.classList.remove('float');
+    });
+  });
+
+  // circles 스크롤 감지 + class toggle
+  function checkCircles() {
+    const windowHeight = window.innerHeight;
+    circles.forEach(circle => {
+      const rect = circle.getBoundingClientRect();
+      if (rect.top < windowHeight * 0.7 && rect.bottom > windowHeight * 0.3) {
+        if (!circle.classList.contains('float')) {
+          circle.classList.add('float');
+        }
+      } else {
+        circle.classList.remove('float');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkCircles);
+  window.addEventListener('resize', checkCircles);
+  checkCircles();
+});
+
+
+
+
+
+</script>
+
+<!-- 유니버스 라인 -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const lines = document.querySelectorAll('.ph_line2, .ph_line');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const line = entry.target;
+
+        // 애니메이션 재실행을 위해 클래스 제거 후 강제로 리플로우 발생시키고 다시 추가
+        line.classList.remove('animate');
+        void line.offsetWidth;  // 리플로우 강제 발생
+        line.classList.add('animate');
+
+        // 애니메이션 끝난 후에도 클래스 유지 (지우지 않음)
+      }
+    });
+  }, { threshold: 0.5 });
+
+  lines.forEach(line => observer.observe(line));
+});
+</script>
+
+
+<!-- 메인라인선 -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const lines = document.querySelectorAll('.ph_line');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const line = entry.target;
+
+        // 애니메이션 실행 위해 클래스 먼저 제거 후 강제로 리플로우를 발생시킨 뒤 다시 추가
+        line.classList.remove('animate');
+        void line.offsetWidth; // 강제 리플로우 -> 클래스 재적용 시 애니메이션 다시 실행 가능
+
+        line.classList.add('animate');
+      } else {
+        // 화면에서 벗어나면 애니메이션 상태 리셋(선 그려진 상태 제거)
+        entry.target.classList.remove('animate');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  lines.forEach(line => observer.observe(line));
+});
+
+</script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+
+
+
+<script>
+  AOS.init({
+    duration: 1200,  
+    easing: 'ease-in-out',  //
+    once: false, 
+    mirror: true 
+  });
+</script>
+
+  
+
+
+
+<!-- 햄버거 -->
+<script>
+const hamburger = document.querySelector('.menu_icon_ham');
+const panel = document.querySelector('.category-panel');
+const overlay = document.querySelector('.overlay');
+const closeBtn = document.querySelector('.close-btn');
+
+hamburger.addEventListener('click', () => {
+  panel.classList.add('active');
+  overlay.classList.add('active');
+});
+
+closeBtn.addEventListener('click', () => {
+  panel.classList.remove('active');
+  overlay.classList.remove('active');
+});
+
+overlay.addEventListener('click', () => {
+  panel.classList.remove('active');
+  overlay.classList.remove('active');
+});
+
+</script>
+
+
+
+
+<!-- 위아래가기버튼 -->
+<script>
+
+const scrollTopBtn = document.getElementById('scrollToTop');
+const scrollBottomBtn = document.getElementById('scrollToBottom');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 300) {  // 300px 이상 스크롤 시 위로가기 버튼 표시
+    scrollTopBtn.style.display = 'block';
+  } else {
+    scrollTopBtn.style.display = 'none';
+  }
+});
+
+scrollTopBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+scrollBottomBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+});
+
+
+</script>
+
+
+
+</body>
+</html>

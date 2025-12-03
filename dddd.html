@@ -1,0 +1,131 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>현대자동차 전기차</title>
+
+  <!-- Favicon (선택) -->
+  <link rel="icon" href="./favicon.ico">
+
+  <!-- CSS 스타일 -->
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/top.css">
+  <link rel="stylesheet" href="./css/bottom.css">
+  <link rel="stylesheet" href="./css/layout2.css">
+
+  <!-- AOS 스타일 -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- JS 라이브러리 -->
+  <script src="./js/jquery-3.1.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+   <link rel="stylesheet" href="./css/pretendard.css">
+
+  <!-- 사용자 JS -->
+  <script src="./js/script2.js" defer></script>
+
+  <!-- AOS 초기화 -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      AOS.init();
+    });
+  </script>
+</head>
+
+
+<body>
+  <div id="evcar_wrap" >
+ 
+
+    <div id="ev_lineup">
+  <div id="ev_lineup_txt" data-aos="fade-up" data-aos-duration="2500">
+    <p class="lineup_txt">EV Lineup</p>
+    <p class="lineup_txt1">새로운 시대의 드라이빙, 현대 EV 라인업</p>
+    <div class="l_line"></div>
+  </div>
+
+  <swiper-container
+    class="mySwiper"
+    pagination-clickable="true"
+    navigation="true"
+    space-between="0"
+    centered-slides="true"
+    autoplay-delay="5000"
+    autoplay-disable-on-interaction="false"
+    pagination="true"
+    pagination-type="fraction"
+    speed="1000">
+
+    <!-- IONIQ 5 -->
+    <swiper-slide>
+      <div class="line_box_wrapper" data-aos="fade-down" data-aos-duration="2500">
+        <button class="btn_prev">‹</button>
+        <div class="line_box">
+          <div class="namebox">
+            <p class="n_txt1-1">IONIQ 5</p>
+            <p class="n_txt1-2-1">Vintage beauty</p>
+            <p class="n_txt3-1">구매상담</p>
+          </div>
+          <div><img src="./img/slide etc/b7b4a8db270e4a3db590e6c3547b4d5d.jpg" alt="IONIQ 5"></div>
+        </div>
+        <button class="btn_next">›</button>
+        <div class="line_bottom">
+          <div>가격<br>4,740만원~</div>
+          <div class="bb_line"></div>
+          <div>전비<br>5.2 km/kWh</div>
+          <div class="bb_line"></div>
+          <div>추천트림<br>2WD Prestige(롱레인지)/ 19인치</div>
+        </div>
+      </div>
+    </swiper-slide>
+
+    <!-- IONIQ 6 -->
+    <swiper-slide>
+      <div class="line_box_wrapper" data-aos="fade-down" data-aos-duration="2500">
+        <button class="btn_prev">‹</button>
+        <div class="line_box">
+          <div class="namebox">
+            <p class="n_txt1-1">IONIQ 6</p>
+            <p class="n_txt1-2-1">Streamliner elegance</p>
+            <p class="n_txt3-1">구매상담</p>
+          </div>
+          <div><img src="./img/slide etc/design-exterior-bg.jpg" alt="IONIQ 6"></div>
+        </div>
+        <button class="btn_next">›</button>
+        <div class="line_bottom">
+          <div>가격<br>5,200만원~</div>
+          <div class="bb_line"></div>
+          <div>전비<br>6.2 km/kWh</div>
+          <div class="bb_line"></div>
+          <div>추천트림<br>2WD Exclusive/ 20인치</div>
+        </div>
+      </div>
+    </swiper-slide>
+
+    <!-- IONIQ 7 -->
+    <swiper-slide>
+      <div class="line_box_wrapper" data-aos="fade-down" data-aos-duration="2500">
+        <button class="btn_prev">‹</button>
+        <div class="line_box">
+          <div class="namebox">
+            <p class="n_txt1-1">IONIQ 7</p>
+            <p class="n_txt1-2-1">Futuristic SUV</p>
+            <p class="n_txt3-1">구매상담</p>
+          </div>
+          <div><img src="./img/slide etc/DcvQhD_20250522094749267.jpg" alt="IONIQ 7"></div>
+        </div>
+        <button class="btn_next">›</button>
+        <div class="line_bottom">
+          <div>가격<br>6,300만원~</div>
+          <div class="bb_line"></div>
+          <div>전비<br>4.8 km/kWh</div>
+          <div class="bb_line"></div>
+          <div>추천트림<br>AWD Ultimate/ 21인치</div>
+        </div>
+      </div>
+    </swiper-slide>
+
+  </swiper-container>
+</div>
+</body>
+</html>

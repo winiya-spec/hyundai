@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AOS Demo Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f9f9f9;
+      line-height: 1.6;
+    }
+    section {
+      padding: 100px 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .box {
+      background: white;
+      padding: 40px;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <section>
+    <h1 data-aos="fade-down">✨ AOS Demo</h1>
+    <p data-aos="fade-up" data-aos-delay="200">스크롤할 때 자연스럽게 애니메이션이 작동합니다.</p>
+  </section>
+
+  <section>
+    <div class="box" data-aos="fade-up">
+      <h2>Fade Up</h2>
+      <p>아래에서 위로 부드럽게 나타납니다.</p>
+    </div>
+
+    <div class="box" data-aos="zoom-in" data-aos-delay="200">
+      <h2>Zoom In</h2>
+      <p>줌 효과로 나타나는 애니메이션입니다.</p>
+    </div>
+
+    <div class="box" data-aos="slide-right" data-aos-delay="400">
+      <h2>Slide Right</h2>
+      <p>오른쪽으로 밀리며 등장합니다.</p>
+    </div>
+
+    <div class="box" data-aos="flip-up" data-aos-delay="600">
+      <h2>Flip Up</h2>
+      <p>뒤집히는 애니메이션 효과입니다.</p>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1200,
+    easing: 'ease-in-out',
+    once: true,
+    offset: 100,
+    mirror: true  
+  });
+</script>
+
+</body>
+</html>

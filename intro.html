@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LEXFEEL Intro</title>
+
+
+
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: black;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    #video-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; 
+      height: 100vh;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #video-bg iframe, #player {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 177.78vh; /* 16:9 비율 */
+      height: 100vh;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      border: none;
+      min-width: 100vw;
+      min-height: 56.25vw;
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 1;
+    }
+    .enter-site {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 3;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+    .enter-site:hover {
+      color: #9aebff;
+    }
+
+
+
+
+     #introVideo {
+  
+         /* 세로는 자동 비율 유지 */
+    display: block;     
+  margin: 0 auto;    
+  object-fit: cover;
+  object-position: center center;
+  margin-top: 200px;
+  bottom: 300px;
+  }
+    
+
+
+
+.enter-site {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 16px;
+  padding: 10px 24px;
+  background: none;
+  border: 1px solid #ccc;
+  color: white;
+  cursor: pointer;
+  z-index: 10;
+  user-select: none;
+  box-shadow: 0 0 8px rgba(76, 189, 254, 0.7);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.enter-site:hover {
+  box-shadow: 0 0 20px rgba(76, 189, 254, 1);
+  transform: translate(-50%, -3px);
+}
+
+.enter-site:active {
+  transform: translate(-50%, 1px);
+  box-shadow: 0 0 10px rgba(76, 189, 254, 0.6);
+}
+
+
+h1 {
+  position: fixed;
+  top:20%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 20rem;
+  z-index: 10;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+  font-family: 'Noto Sans KR', sans-serif;
+   white-space: nowrap;
+   opacity: 20%;
+}
+    </style>
+
+
+   
+</head>
+<body>
+
+
+
+
+  
+
+  <div id="video-bg">
+    <div id="player"></div>
+  </div>
+
+  <div class="overlay"></div>
+
+  <!-- 텍스트/로고 제거됨 상태 유지 -->
+<!-- <h1>HYUNDAI</h1> -->
+  <div class="enter-site" onclick="goToMain()">HYUNDAI GO</div>
+
+
+<video id="introVideo" width="1920" height="500" autoplay muted playsinline>
+  <source src="./video/intro.mp4" type="video/mp4">
+</video>
+
+<script>
+  function goToMain(manual = false) {
+    // 인트로 봤다고 기록
+    sessionStorage.setItem('fromIntro', 'true');
+    window.location.href = 'index.html';
+  }
+
+  const video = document.getElementById('introVideo');
+  video.addEventListener('ended', () => goToMain());
+</script>
+
+
+
+</body>
+</html>
